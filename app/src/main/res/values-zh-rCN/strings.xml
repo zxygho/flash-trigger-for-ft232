@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">张惜羽的 Flash Trigger</string>
+
+    <!-- 状态与权限 -->
+    <string name="status_prefix">状态：%1$s</string>
+    <string name="status_disconnected">未连接</string>
+    <string name="overlay_prefix">悬浮窗：%1$s</string>
+    <string name="overlay_granted">已授权</string>
+    <string name="overlay_not_granted">未授权</string>
+    <string name="btn_perm_overlay">授予悬浮窗权限</string>
+    <string name="a11y_prefix">无障碍：%1$s</string>
+    <string name="a11y_on">已开启</string>
+    <string name="a11y_off">未开启</string>
+    <string name="btn_perm_a11y">授予无障碍权限（点按快门用）</string>
+    <string name="usb_denied">USB 权限被拒绝</string>
+    <string name="toast_no_overlay">请先授予悬浮窗权限</string>
+    <string name="toast_overlay_on">悬浮按钮已开启</string>
+    <string name="no_device">未发现 FT232 设备（检查 OTG 线/转接）</string>
+    <string name="connected">已连接</string>
+    <string name="open_failed">打开失败：%1$s</string>
+    <string name="output_failed">输出失败：%1$s</string>
+    <string name="err_open_usb">打开 USB 设备失败（无权限或被占用）</string>
+    <string name="err_no_port">设备无可用串口</string>
+
+    <!-- 时序参数 -->
+    <string name="section_timing">触发时序（毫秒）</string>
+    <string name="cap_delay">① 拍照延迟（按下→点快门）</string>
+    <string name="flash_delay">② 闪光延迟（按下→引闪）</string>
+    <string name="pulse">③ 闪光通电时长（脉冲宽度）</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_save_as">另存为</string>
+    <string name="chk_invert">反相输出（实测方向相反时勾选）</string>
+
+    <!-- 方案库 -->
+    <string name="current_preset">当前方案：%1$s</string>
+    <string name="preset_none">未选择</string>
+    <string name="btn_presets">时序方案库（10 组）</string>
+    <string name="preset_empty">空方案 %1$d</string>
+    <string name="preset_in_use">● 当前使用中</string>
+    <string name="preset_summary">快门 %1$d ms\n引闪 %2$d ms\n脉冲 %3$d ms</string>
+    <string name="btn_edit">编辑</string>
+    <string name="preset_name_hint">方案名称（可写快门/ISO/光圈，如 1/125,ISO100,f4）</string>
+    <string name="cap_delay_ms">① 拍照延迟（按下→点快门，ms）</string>
+    <string name="flash_delay_ms">② 闪光延迟（按下→引闪，ms）</string>
+    <string name="pulse_ms">③ 闪光通电时长（脉冲，ms）</string>
+    <string name="preset_title">方案 %1$d</string>
+    <string name="default_preset_name">方案 %1$d</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_yes">是</string>
+    <string name="btn_no">否</string>
+
+    <!-- 另存为 -->
+    <string name="saveas_slot_hint">保存到槽位：空槽直接存；已有方案会询问是否覆盖</string>
+    <string name="empty_slot">空槽 %1$d</string>
+    <string name="saveas_title">另存为方案</string>
+    <string name="overwrite_title">覆盖确认</string>
+    <string name="overwrite_msg">是否把当前参数覆盖到「%1$s」？</string>
+
+    <!-- 悬浮按钮外观 -->
+    <string name="btn_show_overlay">开启悬浮按钮</string>
+    <string name="btn_hide_overlay">关闭悬浮按钮</string>
+    <string name="section_trg_appearance">触发按钮外观</string>
+    <string name="section_cam_appearance">相机按钮外观</string>
+    <string name="size_prefix">直径：%1$d dp</string>
+    <string name="color_prefix">颜色：</string>
+    <string name="sp_prefix">字号：%1$d sp</string>
+    <string name="hint_btn_text">按钮文字（可留空）</string>
+    <string name="btn_pick_img">选择图片</string>
+    <string name="btn_clear_img">清除图片</string>
+    <string name="offset_prefix">锚定偏移：%1$d dp</string>
+    <string name="cam_offset_hint">点箭头切换指向（上→右→下→左）；点按落点沿箭头方向外移上面这段距离</string>
+
+    <!-- 本机测试 -->
+    <string name="level_idle">当前电平：低（待机）</string>
+    <string name="level_high">当前电平：高（触发中，TX 灯闪）</string>
+    <string name="level_low">当前电平：低（待机，TX 灯灭）</string>
+    <string name="btn_test_trigger">按住测试触发</string>
+    <string name="btn_reconnect">重新连接</string>
+    <string name="wiring_hint">接线：FT232 DTR → MOS 板 TRIG，两者 GND 共地。\n两个悬浮按钮的大小、颜色、文字、字号、图片都可在上方调整；改完悬浮层自动生效。</string>
+
+    <!-- 通知 -->
+    <string name="notif_channel">引闪悬浮窗</string>
+    <string name="notif_title">引闪触发运行中</string>
+    <string name="notif_text">悬浮按钮已就绪</string>
+
+    <!-- 默认按钮文字（未自定义时） -->
+    <string name="default_trigger">触发</string>
+    <string name="default_camera">相机按钮</string>
+
+    <!-- 语言 -->
+    <string name="btn_language">Language / 语言</string>
+    <string name="lang_en">English</string>
+    <string name="lang_zh_cn">简体中文</string>
+    <string name="lang_zh_tw">繁體中文</string>
+
+    <string name="a11y_desc">用于在相机界面按相机按钮所在位置执行点按快门。</string>
+</resources>
