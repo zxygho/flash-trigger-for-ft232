@@ -39,7 +39,14 @@
    ```
 
    脚本会解码生成五档 `app/src/main/res/mipmap-*/ic_launcher.png`。
-3. 用 Android Studio 打开，或命令行构建调试包：
+3. **还原收款码图片**（仅 README 展示用，不参与构建）：
+
+   ```bash
+   python3 tools/restore_donate.py
+   ```
+
+   脚本会解码生成 `docs/donate/wechat.webp`、`docs/donate/alipay.webp`。
+4. 用 Android Studio 打开，或命令行构建调试包：
 
    ```bash
    gradle assembleDebug
@@ -60,6 +67,7 @@ app/                      # 主应用模块
   src/main/res/           # 布局、四套语言文案、图标资源声明
 libraries/usbserial/      # 第三方 USB 串口驱动（见下方说明）
 tools/restore_icons.py     # 从内嵌 base64 还原五档启动图标
+tools/restore_donate.py    # 从内嵌 base64 还原微信 / 支付宝收款码
 ```
 
 ## 用到的权限
@@ -79,3 +87,13 @@ tools/restore_icons.py     # 从内嵌 base64 还原五档启动图标
 ## 免责声明
 
 本项目涉及闪光灯、继电器等外设，接线、隔离与供电请自行核验并符合相关安全规范；作者不对由此造成的硬件损坏或人身安全问题承担责任。
+
+## 请我喝杯咖啡 / Buy me a coffee
+
+如果这个项目对你有帮助，欢迎请我喝杯咖啡 ☕；你的支持是持续维护和迭代的动力。
+
+> If this project helped you, feel free to buy me a coffee ☕. Your support keeps it maintained.
+
+| 微信支付 WeChat Pay | 支付宝 Alipay |
+| :---: | :---: |
+| ![微信收款码](docs/donate/wechat.webp) | ![支付宝收款码](docs/donate/alipay.webp) |
