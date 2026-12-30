@@ -186,3 +186,13 @@ This project involves external hardware such as camera flashes and relays. You a
 | 微信支付 WeChat Pay | 支付宝 Alipay |
 | :---: | :---: |
 | ![微信收款码](docs/donate/wechat.webp) | ![支付宝收款码](docs/donate/alipay.webp) |
+
+---
+
+## 新用户领红包 / New User Red Packet
+
+**🧧 支付宝扫码领红包（新用户/天天优惠）**：用支付宝 App 扫描下方二维码即可领取消费红包，金额与规则以支付宝活动页面展示为准。你领红包的同时，作者也会获得一份平台奖励（不额外花你的钱），也是支持本项目的一种方式。
+
+> **🧧 Claim an Alipay Red Packet (new users / daily offers)**: Scan the QR code below in the Alipay app to claim a red packet. Amounts and terms follow Alipay's campaign page. Scanning it also gives the author a small platform reward at no extra cost to you — another easy way to support this project.
+
+<p align="center"><img src="docs/donate/alipay_redpacket.webp" alt="支付宝扫码领红包 / Alipay Red Packet" width="260"></p>
