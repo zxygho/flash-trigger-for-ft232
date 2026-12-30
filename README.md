@@ -6,6 +6,13 @@
 >
 > An Android flash-trigger app driven by an FT232 (FT232RL) USB-to-serial chip, firing the flash and shutter on millisecond-precise timers.
 
+## 下载 APK / Download APK
+
+[![Download APK](https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/zxygho/flash-trigger-for-ft232/releases/latest/download/flash_trigger_v17.apk)
+
+- **中文**：点击上方绿色按钮直接下载最新版 APK（也可前往 [Releases 发布页](https://github.com/zxygho/flash-trigger-for-ft232/releases) 查看版本说明与全部附件）。包名 `com.zy.flashtrigger.v17`，可与旧版本并存安装，支持 Android 6.0（API 23）及以上。
+- **English**: Click the green button above to download the latest APK directly (or visit [Releases](https://github.com/zxygho/flash-trigger-for-ft232/releases) for release notes and all assets). Package name `com.zy.flashtrigger.v17`, coexists with older versions; requires Android 6.0 (API 23) or later.
+
 ---
 
 <a id="zh-cn"></a>
