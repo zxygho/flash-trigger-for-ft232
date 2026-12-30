@@ -1,8 +1,14 @@
 # Flash Trigger For FT232
 
+**语言 / Language：** [简体中文](#zh-cn) | [English](#english-guide)
+
 > 基于 FT232（FT232RL）USB 转串口的安卓引闪触发 App，按毫秒级时序控制闪光灯与手机快门。
 >
 > An Android flash-trigger app driven by an FT232 (FT232RL) USB-to-serial chip, firing the flash and shutter on millisecond-precise timers.
+
+---
+
+<a id="zh-cn"></a>
 
 ## 功能特性
 
@@ -32,7 +38,7 @@
 ## 快速开始
 
 1. Clone 本仓库。
-2. **还原启动图标**：仓库未直接存放二进制 PNG（推送通道限制），图标以 base64 内嵌在脚本中，先执行：
+2. **还原启动图标**：仓库未直接存放二进制 PNG（推送通道限制），图标以 base64 分片存放在 `tools/icons/` 目录中，先执行：
 
    ```bash
    python3 tools/restore_icons.py
@@ -66,8 +72,8 @@ app/                      # 主应用模块
     LocaleHelper          # 应用内语言包装
   src/main/res/           # 布局、四套语言文案、图标资源声明
 libraries/usbserial/      # 第三方 USB 串口驱动（见下方说明）
-tools/restore_icons.py     # 从内嵌 base64 还原五档启动图标
-tools/restore_donate.py    # 从内嵌 base64 还原微信 / 支付宝收款码
+tools/restore_icons.py     # 从 base64 分片还原五档启动图标
+tools/restore_donate.py    # 从 base64 分片还原微信 / 支付宝收款码
 ```
 
 ## 用到的权限
@@ -87,6 +93,98 @@ tools/restore_donate.py    # 从内嵌 base64 还原微信 / 支付宝收款码
 ## 免责声明
 
 本项目涉及闪光灯、继电器等外设，接线、隔离与供电请自行核验并符合相关安全规范；作者不对由此造成的硬件损坏或人身安全问题承担责任。
+
+---
+
+<a id="english-guide"></a>
+
+## English Guide
+
+### Features
+
+- **Three-stage trigger timing**: Shutter delay (button press → shutter tap), flash delay (button press → flash trigger), and flash pulse duration (on-time). All values are adjustable in milliseconds.
+- **Dual floating buttons**: A trigger button plus a camera-marker button. The camera button acts as a directional arrow marker (up → right → down → left) that anchors the actual tap point, with a configurable outward offset.
+- **Timing preset library (10 slots)**: Save, Save As, edit, and overwrite confirmation. Selecting a preset automatically syncs the parameters on the main screen. Preset names can record shutter speed, ISO, and aperture (e.g., `1/125,ISO100,f4`).
+- **Multilingual UI**: English, Simplified Chinese (简体中文), and Traditional Chinese (繁體中文), switchable inside the app.
+- **Accessibility tap**: An accessibility service taps the calibrated shutter position in the camera app; a foreground overlay service keeps the floating buttons available.
+- **Customizable button appearance**: Diameter, color, font size, label text, and custom image can all be configured and applied to the overlay immediately.
+
+### Hardware Wiring
+
+- The FT232 `DTR#` line is active-low. It drives the flash trigger input through an isolated MOSFET / optocoupler / relay stage.
+- The flash unit is powered independently and shares GND with the USB side. The app only outputs logic control signals and **never touches the high-voltage contacts of the flash**.
+- Wiring: FT232 `DTR` → MOSFET board `TRIG`, with `GND` connected together. If the measured output polarity is inverted, enable **"Invert output"** (「反相输出」) in the app.
+
+### Build Environment
+
+| Item | Version |
+| --- | --- |
+| JDK | 17 |
+| Android Gradle Plugin | 8.5.0 |
+| Gradle | 8.7 |
+| compileSdk / targetSdk | 34 |
+| minSdk | 23 |
+
+### Quick Start
+
+1. Clone this repository.
+2. **Restore the launcher icons**: Binary PNGs are not stored directly in the repository (upload-channel limitation). Instead, they are stored as base64 fragments in `tools/icons/`. Run:
+
+   ```bash
+   python3 tools/restore_icons.py
+   ```
+
+   This decodes and generates all five densities at `app/src/main/res/mipmap-*/ic_launcher.png`.
+3. **Restore the donation QR codes** (for README display only; not needed for building the app):
+
+   ```bash
+   python3 tools/restore_donate.py
+   ```
+
+   This generates `docs/donate/wechat.webp` and `docs/donate/alipay.webp`.
+4. Open the project in Android Studio, or build a debug APK from the command line:
+
+   ```bash
+   gradle assembleDebug
+   ```
+
+### Project Structure
+
+```
+app/                      # Main application module
+  src/main/java/com/zy/flashtrigger/
+    MainActivity          # Main UI, parameters, and permission onboarding
+    OverlayService        # Foreground service for the dual floating buttons
+    FlashAccessibilityService  # Accessibility-based shutter tapping
+    TriggerOrchestrator   # Three-stage timing orchestration
+    Ft232Controller       # FT232 serial line-level control
+    PresetStore / SettingsStore  # Persistence for presets and settings
+    LocaleHelper          # In-app language wrapper
+  src/main/res/           # Layouts, four locale string sets, icon resource declarations
+libraries/usbserial/      # Third-party USB serial driver (see below)
+tools/restore_icons.py     # Restores the five launcher icons from base64 fragments
+tools/restore_donate.py    # Restores the WeChat / Alipay QR images from base64 fragments
+```
+
+### Permissions
+
+- Overlay `SYSTEM_ALERT_WINDOW`, foreground service `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE`, and notifications `POST_NOTIFICATIONS`;
+- Accessibility service (used to tap the camera shutter across apps);
+- USB Host (to detect the FT232 device over OTG).
+
+### Third-party Code
+
+- `libraries/usbserial` comes from [mik3y/usb-serial-for-android](https://github.com/mik3y/usb-serial-for-android), licensed under Apache-2.0. Original copyright notices are preserved at the top of each driver source file.
+
+### License
+
+This project is licensed under **GPL-3.0**. See [LICENSE](LICENSE) for details.
+
+### Disclaimer
+
+This project involves external hardware such as camera flashes and relays. You are responsible for verifying wiring, isolation, and power supply arrangements in compliance with applicable safety standards. The author assumes no liability for hardware damage or personal injury resulting from its use.
+
+---
 
 ## 请我喝杯咖啡 / Buy me a coffee
 
