@@ -52,14 +52,7 @@
    ```
 
    脚本会解码生成五档 `app/src/main/res/mipmap-*/ic_launcher.png`。
-3. **还原收款码图片**（仅 README 展示用，不参与构建）：
-
-   ```bash
-   python3 tools/restore_donate.py
-   ```
-
-   脚本会解码生成 `docs/donate/wechat.webp`、`docs/donate/alipay.webp`。
-4. 用 Android Studio 打开，或命令行构建调试包：
+3. 用 Android Studio 打开，或命令行构建调试包：
 
    ```bash
    gradle assembleDebug
@@ -80,7 +73,6 @@ app/                      # 主应用模块
   src/main/res/           # 布局、四套语言文案、图标资源声明
 libraries/usbserial/      # 第三方 USB 串口驱动（见下方说明）
 tools/restore_icons.py     # 从 base64 分片还原五档启动图标
-tools/restore_donate.py    # 从 base64 分片还原微信 / 支付宝收款码
 ```
 
 ## 用到的权限
@@ -142,14 +134,7 @@ tools/restore_donate.py    # 从 base64 分片还原微信 / 支付宝收款码
    ```
 
    This decodes and generates all five densities at `app/src/main/res/mipmap-*/ic_launcher.png`.
-3. **Restore the donation QR codes** (for README display only; not needed for building the app):
-
-   ```bash
-   python3 tools/restore_donate.py
-   ```
-
-   This generates `docs/donate/wechat.webp` and `docs/donate/alipay.webp`.
-4. Open the project in Android Studio, or build a debug APK from the command line:
+3. Open the project in Android Studio, or build a debug APK from the command line:
 
    ```bash
    gradle assembleDebug
@@ -170,7 +155,6 @@ app/                      # Main application module
   src/main/res/           # Layouts, four locale string sets, icon resource declarations
 libraries/usbserial/      # Third-party USB serial driver (see below)
 tools/restore_icons.py     # Restores the five launcher icons from base64 fragments
-tools/restore_donate.py    # Restores the WeChat / Alipay QR images from base64 fragments
 ```
 
 ### Permissions
